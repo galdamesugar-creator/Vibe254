@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#FF6B35">
+    <meta name="description" content="Kenya's Ultimate Party Games App - Vibe254">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Vibe254 - Kenya's Ultimate Party Games</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --secondary: #F7931E;
+            --accent: #00C9A7;
+            --dark: #1a1a2e;
+            --darker: #16213e;
+            --light: #f5f5f5;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--darker) 100%);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,107,53,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(247,147,30,0.15) 0%, transparent 40%),
+                        radial-gradient(circle at 20% 80%, rgba(0,201,167,0.1) 0%, transparent 40%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,107,53,0.2);
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--accent);
+            -webkit-text-fill-color: var(--accent);
+        }
+
+        .streak-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,107,53,0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255,107,53,0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(255,107,53,0); }
+        }
+
+        .fire-icon {
+            font-size: 1.2rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            padding: 20px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .nav-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            flex-shrink: 0;
+            padding: 12px 24px;
+            border: none;
+            background: rgba(255,255,255,0.05);
+            color: var(--light);
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(255,107,53,0.4);
+        }
+
+        .container {
+            padding: 0 20px 100px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            margin: 20px 0 15px;
+            letter-spacing: 1px;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .game-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .game-card:hover::before {
+            left: 100%;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(255,107,53,0.3);
+        }
+
+        .game-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .game-title {
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .game-desc {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            line-height: 1.4;
+        }
+
+        .game-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            background: var(--accent);
+            color: var(--dark);
+            border-radius: 10px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        .game-tag.spicy {
+            background: var(--danger);
+            color: white;
+        }
+
+        .game-tag.chill {
+            background: #3498db;
+            color: white;
+        }
+
+        .fav-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .modal-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .close-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .modal-content {
+            flex: 1;
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .game-container {
+            background: rgba(255,255,255,0.05);
+            border-radius: 30px;
+            padding: 30px;
+            margin-top: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .player-input {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .player-input h3 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .player-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .player-tag {
+            background: var(--primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+
+        .remove-player {
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+
+        .remove-player:hover {
+            opacity: 1;
+        }
+
+        .add-player-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .add-player-input input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 25px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .add-player-input input:focus {
+            border-color: var(--primary);
+        }
+
+        .add-btn {
+            padding: 12px 24px;
+            background: var(--accent);
+            border: none;
+            color: var(--dark);
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .add-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .start-game-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 800;
+            border-radius: 15px;
+            cursor: pointer;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255,107,53,0.4);
+        }
+
+        .start-game-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255,107,53,0.6);
+        }
+
+        .start-game-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .game-play {
+            display: none;
+            width: 100%;
+            text-align: center;
+        }
+
+        .game-play.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .current-player {
+            font-size: 1.2rem;
+            opacity: 0.7;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .challenge-card {
+            background: linear-gradient(135deg, rgba(255,107,53,0.2), rgba(247,147,30,0.2));
+            border: 2px solid var(--primary);
+            border-radius: 25px;
+            padding: 40px 30px;
+            margin: 20px 0;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.4;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .challenge-card.spicy {
+            border-color: var(--danger);
+            background: linear-gradient(135deg, rgba(231,76,60,0.2), rgba(231,76,60,0.1));
+        }
+
+        .challenge-card.truth {
+            border-color: #9b59b6;
+            background: linear-gradient(135deg, rgba(155,89,182,0.2), rgba(155,89,182,0.1));
+        }
+
+        .game-controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-btn.success {
+            background: var(--accent);
+            color: var(--dark);
+        }
+
+        .control-btn.fail {
+            background: var(--danger);
+            color: white;
+        }
+
+        .control-btn.next {
+            background: white;
+            color: var(--dark);
+        }
+
+        .control-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .wheel-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 30px auto;
+        }
+
+        .wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+            box-shadow: 0 0 30px rgba(255,107,53,0.3);
+        }
+
+        .wheel-segment {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            transform-origin: 100% 100%;
+            left: 0;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .wheel-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 30px solid var(--primary);
+            z-index: 20;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        .spin-btn {
+            margin-top: 30px;
+            padding: 20px 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 800;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 20px rgba(255,107,53,0.4);
+            transition: all 0.3s;
+        }
+
+        .spin-btn:hover:not(:disabled) {
+            transform: scale(1.05);
+            box-shadow: 0 6px 30px rgba(255,107,53,0.6);
+        }
+
+        .spin-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .leaderboard {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            transition: background 0.3s;
+        }
+
+        .leaderboard-item:hover {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+
+        .rank {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            width: 40px;
+            color: var(--primary);
+        }
+
+        .rank.gold { color: #FFD700; }
+        .rank.silver { color: #C0C0C0; }
+        .rank.bronze { color: #CD7F32; }
+
+        .leaderboard-name {
+            flex: 1;
+            font-weight: 600;
+        }
+
+        .leaderboard-score {
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--accent);
+            color: var(--dark);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 2000;
+            box-shadow: 0 4px 15px rgba(0,201,167,0.4);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 480px) {
+            .game-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .wheel-container {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .challenge-card {
+                font-size: 1.2rem;
+                padding: 30px 20px;
+            }
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-around;
+            padding: 15px;
+            border-top: 1px solid rgba(255,107,53,0.2);
+            z-index: 100;
+        }
+
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            font-size: 0.7rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .bottom-nav-item.active {
+            color: var(--primary);
+        }
+
+        .category-filter {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            scrollbar-width: none;
+        }
+
+        .category-filter::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-chip {
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .category-chip.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+
+        .most-likely-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .vote-btn {
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            color: white;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .vote-btn:hover {
+            border-color: var(--primary);
+            background: rgba(255,107,53,0.1);
+        }
+
+        .vote-btn.selected {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .vote-count {
+            background: rgba(0,0,0,0.3);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+        }
+
+        .never-statement {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 30px 0;
+            line-height: 1.4;
+        }
+
+        .finger-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .finger-btn {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid;
+            background: transparent;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .finger-btn.up {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .finger-btn.up:hover, .finger-btn.up.active {
+            background: var(--accent);
+            color: var(--dark);
+        }
+
+        .finger-btn.down {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .finger-btn.down:hover, .finger-btn.down.active {
+            background: var(--danger);
+            color: white;
+        }
+
+        .fingers-remaining {
+            margin-top: 20px;
+            font-size: 1.2rem;
+        }
+
+        .fingers-count {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 1.5rem;
+        }
+
+        .trivia-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .trivia-btn {
+            padding: 18px;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            text-align: left;
+            transition: all 0.3s;
+        }
+
+        .trivia-btn:hover:not(:disabled) {
+            border-color: rgba(255,107,53,0.5);
+            background: rgba(255,107,53,0.05);
+        }
+
+        .trivia-btn.correct {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--dark);
+            animation: correct-pulse 0.5s;
+        }
+
+        .trivia-btn.wrong {
+            background: var(--danger);
+            border-color: var(--danger);
+            opacity: 0.7;
+        }
+
+        .trivia-btn:disabled {
+            cursor: default;
+        }
+
+        @keyframes correct-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .score-display {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 800;
+            z-index: 10;
+        }
+
+        .drink-counter {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: rgba(231,76,60,0.9);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            z-index: 50;
+            display: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .drink-counter.active {
+            display: block;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .share-btn {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255,107,53,0.4);
+            z-index: 90;
+            transition: all 0.3s;
+        }
+
+        .share-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(255,107,53,0.6);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            opacity: 0.5;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .install-prompt {
+            position: fixed;
+            bottom: 80px;
+            left: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 20px;
+            border-radius: 20px;
+            display: none;
+            z-index: 150;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .install-prompt.active {
+            display: block;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .install-btn {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+    <div class="drink-counter" id="drinkCounter">
+        🍺 <span id="drinkCount">0</span>
+    </div>
+
+    <button class="share-btn" onclick="shareApp()" title="Share Vibe254">📤</button>
+
+    <div class="install-prompt" id="installPrompt">
+        <div style="font-weight: 700; margin-bottom: 5px;">📲 Install Vibe254</div>
+        <div style="font-size: 0.9rem; opacity: 0.9;">Add to home screen for offline access!</div>
+        <button class="install-btn" onclick="installApp()">Install Now</button>
+        <button onclick="dismissInstall()" style="background:none;border:none;color:white;margin-left:10px;cursor:pointer;">✕</button>
+    </div>
+
+    <header class="header">
+        <div class="logo">VIBE<span>254</span></div>
+        <div class="streak-badge">
+            <span class="fire-icon">🔥</span>
+            <span id="streakCount">5</span>
+        </div>
+    </header>
+
+    <nav class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('games')">🎮 Games</button>
+        <button class="tab-btn" onclick="switchTab('favorites')">❤️ Faves</button>
+        <button class="tab-btn" onclick="switchTab('leaderboard')">🏆 Rank</button>
+        <button class="tab-btn" onclick="switchTab('history')">📊 Stats</button>
+    </nav>
+
+    <div class="container">
+        <!-- Games Section -->
+        <div id="gamesSection" class="tab-content">
+            <div class="stats-bar">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalGames">0</div>
+                    <div class="stat-label">Games Played</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalChallenges">0</div>
+                    <div class="stat-label">Challenges</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="vibeScore">0</div>
+                    <div class="stat-label">Vibe Score</div>
+                </div>
+            </div>
+
+            <div class="category-filter">
+                <div class="category-chip active" onclick="filterGames('all')">All</div>
+                <div class="category-chip" onclick="filterGames('drinking')">🍻 Drinking</div>
+                <div class="category-chip" onclick="filterGames('group')">👥 Group</div>
+                <div class="category-chip" onclick="filterGames('spicy')">🌶️ Spicy</div>
+                <div class="category-chip" onclick="filterGames('kenyan')">🇰🇪 Kenyan</div>
+            </div>
+
+            <h2 class="section-title">TRENDING NOW</h2>
+            <div class="game-grid" id="gameGrid"></div>
+        </div>
+
+        <!-- Favorites Section -->
+        <div id="favoritesSection" class="tab-content" style="display:none;">
+            <h2 class="section-title">YOUR FAVORITES</h2>
+            <div class="game-grid" id="favoritesGrid"></div>
+        </div>
+
+        <!-- Leaderboard Section -->
+        <div id="leaderboardSection" class="tab-content" style="display:none;">
+            <h2 class="section-title">VIBE LEADERS 🏆</h2>
+            <div class="leaderboard" id="leaderboard"></div>
+        </div>
+
+        <!-- History Section -->
+        <div id="historySection" class="tab-content" style="display:none;">
+            <h2 class="section-title">YOUR JOURNEY</h2>
+            <div id="historyContent"></div>
+        </div>
+    </div>
+
+    <!-- Game Modal -->
+    <div class="modal" id="gameModal">
+        <div class="modal-header">
+            <div class="modal-title" id="modalTitle">Game</div>
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <div class="bottom-nav-item active" onclick="switchTab('games')">
+            <span>🎮</span>
+            <span>Play</span>
+        </div>
+        <div class="bottom-nav-item" onclick="switchTab('favorites')">
+            <span>❤️</span>
+            <span>Saved</span>
+        </div>
+        <div class="bottom-nav-item" onclick="switchTab('leaderboard')">
+            <span>🏆</span>
+            <span>Rank</span>
+        </div>
+        <div class="bottom-nav-item" onclick="switchTab('history')">
+            <span>📊</span>
+            <span>Stats</span>
+        </div>
+    </nav>
+
+    <script>
+        // Game Data
+        const games = [
+            {
+                id: 'truth-dare',
+                name: 'Truth or Dare',
+                icon: '🎯',
+                desc: 'Classic game with Kenyan spice - from soft to wild',
+                tag: 'spicy',
+                category: 'group',
+                challenges: {
+                    truth: [
+                        "What's the most Kenyan thing you've ever done?",
+                        "Have you ever catfished someone on Instagram?",
+                        "What's your most embarrassing moment in a matatu?",
+                        "Who in this room would you take to a family chama meeting?",
+                        "What's the worst lie you've told your parents?",
+                        "Have you ever stolen WiFi from your neighbor?",
+                        "What's your go-to excuse when you're late?",
+                        "Who was your first crush in high school?",
+                        "What's the most money you've spent on a date?",
+                        "Have you ever ghosted someone? Why?",
+                        "What's your most cringe TikTok moment?",
+                        "Have you ever been caught doing something shady?",
+                        "Who's the most famous person in your DMs?",
+                        "What's your biggest insecurity?",
+                        "Have you ever cheated in a relationship?"
+                    ],
+                    dare: [
+                        "Do your best Gengetone dance for 30 seconds",
+                        "Call your ex and say 'Nimesahau wallet yako'",
+                        "Speak in sheng only for the next 3 rounds",
+                        "Take a selfie with the most random object in the room",
+                        "Do 10 pushups while naming all 47 counties",
+                        "Send a voice note to your crush saying 'Nakumiss'",
+                        "Perform your best DJ Afro narration impression",
+                        "Walk around the room like a model on a runway",
+                        "Drink your beverage without using your hands",
+                        "Let the group go through your camera roll for 1 minute",
+                        "Post 'I'm pregnant' on your story for 5 minutes",
+                        "Call your mom and say you got someone pregnant",
+                        "Do a freestyle rap about the person to your left",
+                        "Eat a spoonful of sugar or salt",
+                        "Let someone draw on your face with a marker"
+                    ]
+                }
+            },
+            {
+                id: 'never-have-i',
+                name: 'Never Have I Ever',
+                icon: '🖐️',
+                desc: 'Kenyan edition - put those fingers down!',
+                tag: 'drinking',
+                category: 'drinking',
+                statements: [
+                    "Never have I ever been kicked out of a club",
+                    "Never have I ever lied about my age to get into a club",
+                    "Never have I ever eaten mutura at 3 AM",
+                    "Never have I ever pretended to be sick to skip work",
+                    "Never have I ever stalked my ex on social media",
+                    "Never have I ever sent a text to the wrong person",
+                    "Never have I ever cheated on a test",
+                    "Never have I ever used a fake ID",
+                    "Never have I ever been caught in a lie by my parents",
+                    "Never have I ever had a one night stand",
+                    "Never have I ever been arrested",
+                    "Never have I ever snuck out of the house",
+                    "Never have I ever kissed someone I just met",
+                    "Never have I ever been to a rave in Ngong Road",
+                    "Never have I ever done a 'mchongoano' roast battle",
+                    "Never have I ever eaten food from a stranger's plate",
+                    "Never have I ever fallen asleep in a matatu",
+                    "Never have I ever lied about my salary",
+                    "Never have I ever used someone else's Netflix",
+                    "Never have I ever forgotten a birthday"
+                ]
+            },
+            {
+                id: 'most-likely',
+                name: 'Most Likely To',
+                icon: '👑',
+                desc: 'Vote on who fits the description best',
+                tag: 'group',
+                category: 'group',
+                questions: [
+                    "Most likely to become a politician?",
+                    "Most likely to marry for money?",
+                    "Most likely to start a business that fails in 3 months?",
+                    "Most likely to move abroad and never come back?",
+                    "Most likely to get married first?",
+                    "Most likely to have 5 baby mamas/daddies?",
+                    "Most likely to win a Grammy?",
+                    "Most likely to get catfished online?",
+                    "Most likely to become a pastor?",
+                    "Most likely to spend all their money on a weekend?",
+                    "Most likely to sleep through their alarm?",
+                    "Most likely to get into a bar fight?",
+                    "Most likely to become famous?",
+                    "Most likely to move back in with their parents?",
+                    "Most likely to forget their wallet on a date?",
+                    "Most likely to drunk text their ex?",
+                    "Most likely to become a DJ?",
+                    "Most likely to own a club?",
+                    "Most likely to travel the world?",
+                    "Most likely to get a sugar daddy/mummy?"
+                ]
+            },
+            {
+                id: 'drink-know',
+                name: 'Drink & Know Kenya',
+                icon: '🇰🇪',
+                desc: 'Trivia about Kenya - wrong answer = drink!',
+                tag: 'kenyan',
+                category: 'kenyan',
+                trivia: [
+                    { q: "Which is the largest county in Kenya by land area?", options: ["Turkana", "Marsabit", "Tana River", "Garissa"], correct: 0 },
+                    { q: "What year did Kenya gain independence?", options: ["1960", "1963", "1964", "1962"], correct: 1 },
+                    { q: "Who is known as the 'Father of the Nation'?", options: ["Jomo Kenyatta", "Oginga Odinga", "Tom Mboya", "Dedan Kimathi"], correct: 0 },
+                    { q: "What is Kenya's national dish?", options: ["Ugali", "Nyama Choma", "Pilau", "Sukuma Wiki"], correct: 1 },
+                    { q: "Which Kenyan athlete holds the marathon world record?", options: ["Ezekiel Kemboi", "Eliud Kipchoge", "David Rudisha", "Paul Tergat"], correct: 1 },
+                    { q: "What does 'Harambee' mean?", options: ["Freedom", "Unity", "Pull together", "Independence"], correct: 2 },
+                    { q: "Which is the highest mountain in Kenya?", options: ["Mt. Kenya", "Mt. Kilimanjaro", "Mt. Longonot", "Aberdare Ranges"], correct: 0 },
+                    { q: "What is the capital city of Kenya?", options: ["Mombasa", "Nairobi", "Kisumu", "Nakuru"], correct: 1 },
+                    { q: "Which Kenyan musician is known as 'King Kaka'?", options: ["Khaligraph Jones", "Octopizzo", "King Kaka", "Sauti Sol"], correct: 2 },
+                    { q: "What is the main language spoken in Kenya besides English?", options: ["Kikuyu", "Luo", "Kiswahili", "Kalenjin"], correct: 2 },
+                    { q: "Which Kenyan won the Nobel Peace Prize in 2004?", options: ["Wangari Maathai", "Uhuru Kenyatta", "Raila Odinga", "David Rudisha"], correct: 0 },
+                    { q: "What is the currency of Kenya?", options: ["Shilling", "Rand", "Dollar", "Pound"], correct: 0 },
+                    { q: "Which ocean borders Kenya?", options: ["Atlantic", "Indian", "Pacific", "Mediterranean"], correct: 1 },
+                    { q: "How many counties are in Kenya?", options: ["42", "45", "47", "50"], correct: 2 },
+                    { q: "Which Kenyan broke the 800m world record?", options: ["Eliud Kipchoge", "David Rudisha", "Paul Tergat", "Benjamin Kipchirchir"], correct: 1 }
+                ]
+            },
+            {
+                id: 'wheel-vibes',
+                name: 'Wheel of Vibes',
+                icon: '🎡',
+                desc: 'Spin the wheel to get your challenge',
+                tag: 'drinking',
+                category: 'drinking',
+                segments: [
+                    "Take 2 sips", "Everyone drinks", "Give 3 sips", "Waterfall", 
+                    "Categories", "Never Have I Ever", "Truth", "Dare", 
+                    "Make a rule", "Thumb Master", "Question Master", "Rhyme Time",
+                    "Swap drinks", "No phones for 5 min", "Dance break"
+                ]
+            },
+            {
+                id: 'categories',
+                name: 'Categories',
+                icon: '📂',
+                desc: 'Name things in a category - fail and drink',
+                tag: 'drinking',
+                category: 'drinking',
+                categories: [
+                    "Types of Kenyan food", "Nairobi estates", "Kenyan musicians", 
+                    "Matatu routes", "Sheng words", "Kenyan tribes", 
+                    "TV stations", "Radio presenters", "Kenyan athletes",
+                    "Types of beer", "Clubs in Nairobi", "Counties",
+                    "Kenyan politicians", "Types of chapati", "Kenyan rivers"
+                ]
+            },
+            {
+                id: 'story-builder',
+                name: 'Story Circle',
+                icon: '📖',
+                desc: 'Build a story together - one word each',
+                tag: 'chill',
+                category: 'group',
+                starters: [
+                    "Last night at the club...", 
+                    "The matatu driver was...", 
+                    "My ex called me and said...", 
+                    "I woke up in Koinange Street...",
+                    "The chama meeting turned wild when...",
+                    "DJ Afro narrated that...",
+                    "The pastor caught me...",
+                    "My side chick texted saying...",
+                    "The police stopped us and..."
+                ]
+            },
+            {
+                id: 'rhyme-time',
+                name: 'Rhyme Time',
+                icon: '🎤',
+                desc: 'Drop bars or take a drink',
+                tag: 'kenyan',
+                category: 'kenyan',
+                words: ["Nairobi", "Mtaa", "Pesa", "Sherehe", "Mzinga", "Raha", "Vibe", "Dedi", "Choma", "Ting", "Mbogi", "Genje", "Sota", "Dunda"]
+            }
+        ];
+
+        // State
+        let currentGame = null;
+        let players = [];
+        let currentPlayerIndex = 0;
+        let drinks = 0;
+        let favorites = [];
+        let stats = {games: 0, challenges: 0, vibeScore: 0};
+        let gameHistory = [];
+        let deferredPrompt = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            renderGames();
+            updateStats();
+            renderLeaderboard();
+            renderHistory();
+            checkInstallPrompt();
+        });
+
+        // Data Management
+        function loadData() {
+            try {
+                favorites = JSON.parse(localStorage.getItem('vibe254_favorites') || '[]');
+                stats = JSON.parse(localStorage.getItem('vibe254_stats') || '{"games":0,"challenges":0,"vibeScore":0}');
+                gameHistory = JSON.parse(localStorage.getItem('vibe254_history') || '[]');
+            } catch (e) {
+                console.log('Storage not available');
+            }
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem('vibe254_favorites', JSON.stringify(favorites));
+                localStorage.setItem('vibe254_stats', JSON.stringify(stats));
+                localStorage.setItem('vibe254_history', JSON.stringify(gameHistory));
+            } catch (e) {
+                console.log('Storage not available');
+            }
+        }
+
+        // Render Games
+        function renderGames(filter = 'all') {
+            const grid = document.getElementById('gameGrid');
+            grid.innerHTML = '';
+            
+            const filtered = filter === 'all' ? games : games.filter(g => g.category === filter || g.tag === filter);
+            
+            filtered.forEach(game => {
+                const isFav = favorites.includes(game.id);
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.onclick = () => openGame(game);
+                card.innerHTML = `
+                    <button class="fav-btn" onclick="event.stopPropagation(); toggleFavorite('${game.id}')">
+                        ${isFav ? '❤️' : '🤍'}
+                    </button>
+                    <span class="game-icon">${game.icon}</span>
+                    <div class="game-title">${game.name}</div>
+                    <div class="game-desc">${game.desc}</div>
+                    <span class="game-tag ${game.tag}">${game.tag}</span>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterGames(category) {
+            document.querySelectorAll('.category-chip').forEach(chip => chip.classList.remove('active'));
+            event.target.classList.add('active');
+            renderGames(category);
+        }
+
+        function toggleFavorite(gameId) {
+            const idx = favorites.indexOf(gameId);
+            if (idx > -1) {
+                favorites.splice(idx, 1);
+                showToast('Removed from favorites');
+            } else {
+                favorites.push(gameId);
+                showToast('Added to favorites! ❤️');
+            }
+            saveData();
+            renderGames();
+            renderFavorites();
+        }
+
+        function renderFavorites() {
+            const grid = document.getElementById('favoritesGrid');
+            if (favorites.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">⭐</div>
+                        <p>No favorites yet. Heart some games!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            grid.innerHTML = '';
+            favorites.forEach(favId => {
+                const game = games.find(g => g.id === favId);
+                if (game) {
+                    const card = document.createElement('div');
+                    card.className = 'game-card';
+                    card.onclick = () => openGame(game);
+                    card.innerHTML = `
+                        <button class="fav-btn" onclick="event.stopPropagation(); toggleFavorite('${game.id}')">❤️</button>
+                        <span class="game-icon">${game.icon}</span>
+                        <div class="game-title">${game.name}</div>
+                        <div class="game-desc">${game.desc}</div>
+                        <span class="game-tag ${game.tag}">${game.tag}</span>
+                    `;
+                    grid.appendChild(card);
+                }
+            });
+        }
+
+        // Tab Switching
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.bottom-nav-item').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(tab + 'Section').style.display = 'block';
+            
+            const tabMap = {games: 0, favorites: 1, leaderboard: 2, history: 3};
+            const navItems = document.querySelectorAll('.bottom-nav-item');
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            
+            if (tabButtons[tabMap[tab]]) tabButtons[tabMap[tab]].classList.add('active');
+            if (navItems[tabMap[tab]]) navItems[tabMap[tab]].classList.add('active');
+            
+            if (tab === 'favorites') renderFavorites();
+            if (tab === 'history') renderHistory();
+        }
+
+        // Game Modal
+        function openGame(game) {
+            currentGame = game;
+            document.getElementById('modalTitle').textContent = game.name;
+            document.getElementById('gameModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            renderGameSetup(game);
+        }
+
+        function closeModal() {
+            document.getElementById('gameModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            currentGame = null;
+            players = [];
+            drinks = 0;
+            document.getElementById('drinkCounter').classList.remove('active');
+        }
+
+        function renderGameSetup(game) {
+            const content = document.getElementById('modalContent');
+            content.innerHTML = `
+                <div class="game-container">
+                    <div class="player-input">
+                        <h3>👥 Add Players (2-20)</h3>
+                        <div class="player-tags" id="playerTags"></div>
+                        <div class="add-player-input">
+                            <input type="text" id="playerName" placeholder="Enter name..." maxlength="15" 
+                                   onkeypress="if(event.key==='Enter') addPlayer()">
+                            <button class="add-btn" onclick="addPlayer()">Add</button>
+                        </div>
+                    </div>
+                    <button class="start-game-btn" id="startBtn" onclick="startGame()" disabled>
+                        START THE VIBE 🔥
+                    </button>
+                </div>
+            `;
+        }
+
+        function addPlayer() {
+            const input = document.getElementById('playerName');
+            const name = input.value.trim();
+            
+            if (name && players.length < 20) {
+                players.push(name);
+                renderPlayerTags();
+                input.value = '';
+                input.focus();
+                updateStartButton();
+            }
+        }
+
+        function removePlayer(index) {
+            players.splice(index, 1);
+            renderPlayerTags();
+            updateStartButton();
+        }
+
+        function renderPlayerTags() {
+            const container = document.getElementById('playerTags');
+            container.innerHTML = players.map((p, i) => `
+                <div class="player-tag">
+                    ${p}
+                    <span class="remove-player" onclick="removePlayer(${i})">×</span>
+                </div>
+            `).join('');
+        }
+
+        function updateStartButton() {
+            const btn = document.getElementById('startBtn');
+            btn.disabled = players.length < 2;
+        }
+
+        // Game Logic
+        function startGame() {
+            stats.games++;
+            currentPlayerIndex = 0;
+            
+            const gameRecord = {
+                date: new Date().toLocaleDateString(),
+                game: currentGame.name,
+                players: players.length,
+                timestamp: Date.now()
+            };
+            gameHistory.unshift(gameRecord);
+            if (gameHistory.length > 50) gameHistory.pop();
+            
+            saveData();
+            
+            switch(currentGame.id) {
+                case 'wheel-vibes': renderWheelGame(); break;
+                case 'never-have-i': renderNeverHaveI(); break;
+                case 'most-likely': renderMostLikely(); break;
+                case 'drink-know': renderTrivia(); break;
+                case 'truth-dare': renderTruthDare(); break;
+                case 'categories': renderCategories(); break;
+                case 'story-builder': renderStoryBuilder(); break;
+                case 'rhyme-time': renderRhymeTime(); break;
+            }
+        }
+
+        // Truth or Dare
+        function renderTruthDare() {
+            const content = document.getElementById('modalContent');
+            content.innerHTML = `
+                <div class="game-container">
+                    <div class="game-play active">
+                        <div class="current-player" id="currentPlayer">${players[0]}'s Turn</div>
+                        <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+                            <button class="control-btn next" onclick="showChallenge('truth')" style="flex: 1;">TRUTH</button>
+                            <button class="control-btn fail" onclick="showChallenge('dare')" style="flex: 1;">DARE</button>
+                        </div>
+                        <div class="challenge-card" id="challengeCard" style="display: none;"></div>
+                        <div class="game-controls" id="controls" style="display: none;">
+                            <button class="control-btn success" onclick="nextPlayer()">✓ Done</button>
+                            <button class="control-btn fail" onclick="drinkAndNext()">🍺 Skip (Drink)</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            showDrinkCounter();
+        }
+
+        function showChallenge(type) {
+            const card = document.getElementById('challengeCard');
+            const challenges = currentGame.challenges[type];
+            const challenge = challenges[Math.floor(Math.random() * challenges.length)];
+            
+            card.className = `challenge-card ${type}`;
+            card.innerHTML = `<div><strong>${type.toUpperCase()}:</strong><br><br>${challenge}</div>`;
+            card.style.display = 'flex';
+            document.getElementById('controls').style.display = 'flex';
+            
+            stats.challenges++;
+            saveData();
+        }
+
+        // Never Have I Ever
+        function renderNeverHaveI() {
+            const content = document.getElementById('modalContent');
+            content.innerHTML = `
+                <div class="game-container">
+                    <div class="game-play active">
+                        <div class="current-player">Round 1 • Everyone plays</div>
+                        <div class="never-statement" id="statement"></div>
+                        <div class="finger-buttons">
+                            <button class="finger-btn up" onclick="recordNever(true)" title="I HAVE">✋</button>
+                            <button class="finger-btn down" onclick="recordNever(false)" title="I HAVE NOT">✊</button>
+                        </div>
+                        <div class="fingers-remaining">
+                            Fingers up: <span class="fingers-count" id="fingersCount">${players.length}</span>
+                        </div>
+                        <button class="spin-btn" onclick="nextNever()">Next Statement ➡</button>
+                    </div>
+                </div>
+            `;
+            nextNever();
+        }
+
+        function nextNever() {
+            const statements = currentGame.statements;
+            const statement = statements[Math.floor(Math.random() * statements.length)];
+            document.getElementById('statement').textContent = statement;
+            document.getElementById('fingersCount').textContent = players.length;
+        }
+
+        function recordNever(hasDone) {
+            const count = parseInt(document.getElementById('fingersCount').textContent);
+            if (hasDone) {
+                document.getElementById('fingersCount').textContent = Math.max(0, count - 1);
+                showToast('Put a finger down! 🖐️');
+            }
+        }
+
+        // Most Likely To
+        function renderMostLikely() {
+            const content = document.getElementById('modalContent');
+            content.innerHTML = `
+                <div class="game-container">
+                    <div class="game-play active">
+                        <div class="current-player">Vote Now</div>
+                        <div class="challenge-card" id="questionCard"></div>
+                        <div class="most-likely-options" id="voteOptions"></div>
+                        <button class="spin-btn" onclick="nextMostLikely()">Next Question ➡</button>
+                    </div>
+                </div>
+            `;
+            nextMostLikely();
+        }
+
+        function nextMostLikely() {
+            const questions = currentGame.questions;
+            const q = questions[Math.floor(Math.random() * questions.length)];
+            document.getElementById('questionCard').textContent = q;
+            
+            document.getElementById('voteOptions').innerHTML = players.map((p, i) => `
+                <button class="vote-btn" onclick="vote('${p}', this)">
+                    ${p}
+                    <span class="vote-count" id="vote-${i}">0</span>
+                </button>
+            `).join('');
+        }
+
+        function vote(player, btn) {
+            const countSpan = btn.querySelector('.vote-count');
+            countSpan.textContent = parseInt(countSpan.textContent) + 1;
+            btn.classList.add('selected');
+            showToast(`Voted for ${player}!`);
+        }
+
+        // Drink & Know Kenya
+        function renderTrivia() {
+            const content = document.getElementById('modalContent');
+            content.innerHTML = `
+                <div class="game-container">
+                    <div class="score-display">Score: <span id="triviaScore">0</span></div>
+                    <div class="game-play active">
+                        <div class="current-player" id="triviaPlayer">${players[0]}'s Turn</div>
+                        <div class="challenge-card" id="triviaQuestion" style="font-size: 1.2rem;"></div>
+                        <div class="trivia-options" id="triviaOptions"></div>
+                    </div>
+                </div>
+            `;
+            nextTrivia();
+        }
+
+        let currentTrivia = null;
+        let triviaScore = 0;
+
+        function nextTrivia() {
+            const questions = currentGame.trivia;
+            currentTrivia = questions[Math.floor(Math.random() * questions.length)];
+            
+            document.getElementById('triviaQuestion').textContent = currentTrivia.q;
+            document.getElementById('triviaOptions').innerHTML = currentTrivia.options.map((opt, i) => `
+                <button class="trivia-btn" onclick="answerTrivia(${i}, this)">${opt}</button>
+            `).join('');
+            
+            currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
+            document.getElementById('triviaPlayer').textContent = `${players[currentPlayerIndex]}'s Turn`;
+        }
+
+        function answerTrivia(index, btn) {
+            const buttons = document.querySelectorAll('.trivia-btn');
+            buttons.forEach((b, i) => {
+                b.disabled = true;
+                if (i === currentTrivia.correct) b.classList.add('correct');
+                else if (i === index && i !== currentTrivia.correct) b.classList.add('wrong');
+            });
+            
+            if (index === currentTrivia.correct) {
+                triviaScore++;
+                document.getElementById('triviaScore').textContent = triviaScore;
+                showToast('Correct! 🎉');
+            } else {
+                showToast('Wrong! Take a drink 🍺');
+                incrementDrinks();
+            }
+            
+            setTimeout(nextTrivia, 2000);
+        }
+
+        // Wheel of Vibes
+        function renderWheelGame() {
+            const content = document.getElementById('modalContent');
+            const segments = currentGame.segments;
+            const colors = ['#FF6B35', '#F7931E', '#FFD93D', '#6BCB77', '#4D96FF', '#FF6B6B', '#C9B1FF', '#FF8C42', '#9b59b6', '#1abc9c', '#e74c3c', '#34495e', '#16a085', '#d35400', '#c0392b'];
+            
+            let wheelHTML = '';
+            const segAngle = 360 / segments.length;
+            
+            segments.forEach((seg, i) => {
+                const rotation = segAngle * i;
+                const color = colors[i % colors.length];
+                wheelHTML += `
+                    <div class="wheel-segment" style="
+                        transform: rotate(${rotation}deg) skewY(-${90 - segAngle}deg);
+                        background: ${color};
+                    ">
+                        <span style="
+                            transform: skewY(${90 - segAngle}deg) rotate(${segAngle/2}deg);
+                            position: absolute;
+                            left: 50%;
+                            top: 70%;
+                            font-size: 0.65rem;
+                            white-space: nowrap;
+                        ">${seg}</span>
+                    </div>
+                `;
+            });
+            
+            content.innerHTML = `
+                <div class="game-container">
+                    <div class="game-play active">
+                        <div class="current-player" id="wheelPlayer">${players[0]}'s Turn</div>
+                        <div class="wheel-container">
+                            <div class="wheel-pointer"></div>
+                            <div class="wheel" id="wheel" style="transform: rotate(0deg);">${wheelHTML}</div>
+                            <div class="wheel-center">🎯</div>
+                        </div>
+                        <button class="spin-btn" id="spinBtn" onclick="spinWheel()">SPIN THE WHEEL 🎡</button>
+                        <div class="challenge-card" id="wheelResult" style="margin-top: 20px; display: none; min-height: 80px; font-size: 1.3rem;"></div>
+                    </div>
+                </div>
+            `;
+            showDrinkCounter();
+        }
+
+        function spinWheel() {
+            const wheel = document.getElementById('wheel');
+            const btn = document.getElementById('spinBtn');
+            const segments = currentGame.segments;
+            
+            btn.disabled = true;
+            const spins = 5 + Math.random() * 5;
+            const randomDegree = Math.random() * 360;
+            const degrees = spins * 360 + randomDegree;
+            
+            wheel.style.transform = `rotate(${degrees}deg)`;
+            
+            setTimeout(() => {
+                const actualRotation = degrees % 360;
+                const segAngle = 360 / segments.length;
+                const selectedIndex = Math.floor((360 - actualRotation + segAngle/2) % 360 / segAngle) % segments.length;
+                const result = segments[selectedIndex];
+                
+                const resultCard = document.getElementById('wheelResult');
+                resultCard.style.display = 'flex';
+                resultCard.innerHTML = `<strong>${result}</strong>`;
+                
+                setTimeout(() => {
+                    btn.disabled = false;
+                    currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
+                    document.getElementById('wheelPlayer').textContent = `${players[currentPlayerIndex]}'s Turn`;
+                    resultCard.style.display = 'none';
+                    wheel.style.transition = 'none';
+                    wheel.style.transform = 'rotate(0deg)';
+                    setTimeout(() => {
+                        wheel.style.transition = 'transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99)';
+                    }, 50);
+                }, 3000);
+            }, 4000);
+        }
+
+        // Categories
+        function renderCategories() {
+            const content = document.getElementById('modalContent');
+            content.innerHTML = `
+                <div class="game-container">
+                    <div class="game-play active">
+                        <div class="current-player" id="catPlayer">${players[0]}'s Turn</div>
+                        <div class="challenge-card" id="catCategory" style="font-size: 1.5rem; cursor: pointer; min-height: 150px;" onclick="nextCategory()">
+                            👆 Click for category
+                        </div>
+                        <div style="margin-top: 20px; font-size: 1rem; opacity: 0.8;">
+                            Name items in this category.<br>Can't think? Drink! 🍺
+                        </div>
+                        <button class="spin-btn" onclick="nextCategory()" style="margin-top: 20px;">New Category</button>
+                    </div>
+                </div>
+            `;
+            showDrinkCounter();
+        }
+
+        function nextCategory() {
+            const cats = currentGame.categories;
+            const cat = cats[Math.floor(Math.random() * cats.length)];
+            document.getElementById('catCategory').textContent = `📂 ${cat}`;
+            currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
+            document.getElementById('catPlayer').textContent = `${players[currentPlayerIndex]}'s Turn`;
+        }
+
+        // Story Builder
+        function renderStoryBuilder() {
+            const starter = currentGame.starters[Math.floor(Math.random() * currentGame.starters.length)];
+            
+            const content = document.getElementById('modalContent');
+            content.innerHTML = `
+                <div class="game-container">
+                    <div class="game-play active">
+                        <div class="current-player" id="storyPlayer">${players[0]} adds word...</div>
+                        <div class="challenge-card" style="font-size: 1.1rem; margin-bottom: 15px;">
+                            <strong>Starter:</strong> ${starter}
+                        </div>
+                        <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 15px; min-height: 80px; margin-bottom: 15px; text-align: left; line-height: 1.6;" id="storyText">
+                            <em style="opacity: 0.5;">Story appears here...</em>
+                        </div>
+                        <div class="add-player-input">
+                            <input type="text" id="storyWord" placeholder="Type ONE word..." maxlength="20" onkeypress="if(event.key==='Enter') addWord()">
+                            <button class="add-btn" onclick="addWord()">Add</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function addWord() {
+            const input = document.getElementById('storyWord');
+            const word = input.value.trim();
+            if (word) {
+                const story = document.getElementById('storyText');
+                if (story.querySelector('em')) story.innerHTML = '';
+                story.innerHTML += ` ${word}`;
+                input.value = '';
+                input.focus();
+                
+                currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
+                document.getElementById('storyPlayer').textContent = `${players[currentPlayerIndex]} adds word...`;
+            }
+        }
+
+        // Rhyme Time
+        function renderRhymeTime() {
+            const content = document.getElementById('modalContent');
+            content.innerHTML = `
+                <div class="game-container">
+                    <div class="game-play active">
+                        <div class="current-player" id="rhymePlayer">${players[0]}'s Turn</div>
+                        <div class="challenge-card" style="font-size: 2.5rem; min-height: 120px;" id="rhymeWord"></div>
+                        <div style="margin-top: 15px; font-size: 1rem; opacity: 0.9;">
+                            Drop a bar rhyming with this word!<br>Fail = Drink 🍺
+                        </div>
+                        <div class="finger-buttons" style="margin-top: 25px;">
+                            <button class="finger-btn up" onclick="rhymeSuccess()" title="Fire bars!">🔥</button>
+                            <button class="finger-btn down" onclick="drinkAndNext()" title="No bars...">🍺</button>
+                        </div>
+                        <button class="spin-btn" onclick="nextRhyme()" style="margin-top: 20px;">Skip Word</button>
+                    </div>
+                </div>
+            `;
+            nextRhyme();
+            showDrinkCounter();
+        }
+
+        function nextRhyme() {
+            const words = currentGame.words;
+            const word = words[Math.floor(Math.random() * words.length)];
+            document.getElementById('rhymeWord').textContent = word;
+            currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
+            document.getElementById('rhymePlayer').textContent = `${players[currentPlayerIndex]}'s Turn`;
+        }
+
+        function rhymeSuccess() {
+            showToast('Bars! 🔥 Next player...');
+            nextRhyme();
+        }
+
+        // Utility Functions
+        function nextPlayer() {
+            currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
+            const playerName = players[currentPlayerIndex];
+            
+            const currentPlayerEl = document.getElementById('currentPlayer');
+            if (currentPlayerEl) currentPlayerEl.textContent = `${playerName}'s Turn`;
+            
+            const challengeCard = document.getElementById('challengeCard');
+            const controls = document.getElementById('controls');
+            if (challengeCard) challengeCard.style.display = 'none';
+            if (controls) controls.style.display = 'none';
+        }
+
+        function drinkAndNext() {
+            incrementDrinks();
+            showToast('Take a drink! 🍺');
+            nextPlayer();
+        }
+
+        function incrementDrinks() {
+            drinks++;
+            document.getElementById('drinkCount').textContent = drinks;
+        }
+
+        function showDrinkCounter() {
+            document.getElementById('drinkCounter').classList.add('active');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        function updateStats() {
+            document.getElementById('totalGames').textContent = stats.games;
+            document.getElementById('totalChallenges').textContent = stats.challenges;
+            const totalScore = stats.vibeScore + (stats.games * 5) + (stats.challenges * 2);
+            document.getElementById('vibeScore').textContent = totalScore;
+        }
+
+        function renderLeaderboard() {
+            const user
